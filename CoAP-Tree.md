@@ -5,6 +5,7 @@
         *   `desc`
         *   `type`
         *   `output`
+        *   `sensor`
     *   `z/[zone-number]/` (Zones)
         *   `name`
         *   `desc`
@@ -21,6 +22,9 @@
         * `stop-hour`
         * `stop-minute`
         * `days-of-week`
+    * `e/[event-number]/` (Scheduled events)
+        * `type`
+        * `schedules`
     *   `arm/`
         *   `level`
         *   `date`
