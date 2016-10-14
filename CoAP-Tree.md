@@ -1,5 +1,5 @@
 
-* `p/[partition-number]/``
+* `p/[partition-number]/`
     * `l/[light-number]/`
         *   `name`
         *   `desc`
@@ -27,3 +27,6 @@
         *   `is-aux`
         *   `is-fire`
     * `ui/`
+        * `text`
+        * `keypress`
+        * `siren`
