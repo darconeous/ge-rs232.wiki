@@ -1,11 +1,11 @@
 
 * `p/[partition-number]/`
-    * `l/[light-number]/`
+    * `l/[light-number]/` (Lights)
         *   `name`
         *   `desc`
         *   `type`
         *   `output`
-    *   `z/[zone-number]/`
+    *   `z/[zone-number]/` (Zones)
         *   `name`
         *   `desc`
         *   `type`
@@ -15,6 +15,12 @@
         *   `bypass`
         *   `is-wireless`
         *   `is-enabled`
+    *   `s/[schedule-number]/` (Schedule)
+        * `start-hour`
+        * `start-minute`
+        * `stop-hour`
+        * `stop-minute`
+        * `days-of-week`
     *   `arm/`
         *   `level`
         *   `date`
