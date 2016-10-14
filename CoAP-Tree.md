@@ -1,0 +1,29 @@
+
+* `p/[partition-number]/``
+    * `l/[light-number]/`
+        *   `name`
+        *   `desc`
+        *   `type`
+        *   `output`
+    *   `z/[zone-number]/`
+        *   `name`
+        *   `desc`
+        *   `type`
+        *   `input`
+        *   `fault`
+        *   `trouble`
+        *   `bypass`
+    *   `arm/`
+        *   `level`
+        *   `date`
+        *   `user`
+    *   `alarm/`
+        *   `code`
+        *   `output`
+        *   `user`
+        *   `is-burg`
+        *   `is-trouble`
+        *   `is-fault`
+        *   `is-aux`
+        *   `is-fire`
+    * `ui/`
