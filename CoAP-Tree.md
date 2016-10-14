@@ -13,6 +13,8 @@
         *   `fault`
         *   `trouble`
         *   `bypass`
+        *   `is-wireless`
+        *   `is-enabled`
     *   `arm/`
         *   `level`
         *   `date`
