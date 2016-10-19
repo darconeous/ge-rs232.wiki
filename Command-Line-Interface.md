@@ -10,6 +10,8 @@ I'm planning to move everything to a client-server IPC architecture, where we ha
 
 `concordd` is the daemon which directly communicates with the Concord 4 Home Automation interface and exposes functionality to other processes via D-Bus. The daemon also has a configuration file where command handlers for specific events can be specified. For example, you can have a script that is executed whenever a light changes state, or whenever an alarm is triggered.
 
+A CoAP bridge daemon would be a separate process that communicates with `concordd` using D-Bus IPC, just like `concordctl` does.
+
 ## `concordctl`
 
 The command line tool would have the following commands:
@@ -26,13 +28,21 @@ Emulates alarm speaker/siren. It is limited to making status noises and audible 
 * `beep` - Uses Linux `ioctl` calls to modulate the PC speaker.
 * `alsa` - Outputs sound via Linux's ALSA interface.
 
-### `keypad-panel [--sound=off|bel|beep|alsa]`
+### `keypad-emu [--text=ascii|ansi] [--sound=off|bel|beep|alsa] [--volume=0-255]`
 
-Emulates an LCD keypad on the terminal. Typing in numbers and letters works just like they would on a real keypad. LCD text is shown on the screen and updated as necessary. Can also generate sound 
+Emulates an LCD keypad on the terminal. Typing in numbers and letters works just like they would on a real keypad. LCD text is shown on the screen and updated as necessary. Confirmation and alarm noises can also be emulated with the `--sound` argument.
 
-### `arm <arm-level>`
+### `keypad-input [key-string]... [--entry-speed=ms-per-key]`
 
-Change the arming level of the panel.
+Enter the given string of keys into the virtual keypad. 
+
+### `keypad-text [--json] [--text=ascii|ansi|markdown|html]`
+
+Prints out the current text that appears on the LCD to `stdout`.
+
+### `arm [--json] <arm-level>`
+
+Change the arming level of the panel. If no arm-level is specified, prints out the current arm level.
 
 ### `bypass <zone-number>...`
 
@@ -42,15 +52,7 @@ Bypass one or more zones.
 
 Unbypass one or more zones.
 
-### `keypad-input [key-string]... [--entry-speed=ms-per-key] [--sound=off|bel|beep|alsa]`
-
-Enter the given string of keys into the virtual keypad. Confirmation and alarm noises can also be emulated with the `--sound` argument.
-
-### `keypad-text`
-
-Prints out the current text that appears on the LCD to `stdout`.
-
-### `zone [--json] [zone-number]...`
+### `zone [--json] [--filter=tripped|bypassed|trouble|alarm] [zone-number]...`
 
 Prints out the status of the given zones. If no zones are given, all configured zones are printed.
 
