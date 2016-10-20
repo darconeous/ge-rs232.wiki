@@ -1,4 +1,4 @@
-# WORK IN PROGRESS
+# D-Bus API
 
 * Daemon ID: `net.voria.concordd`
 * Interface: `net.voria.concordd`
@@ -133,4 +133,8 @@ Toggles the light.
 
 ### Signal: `changed`
 Emits a dictionary describing the changed keys from `get_info`
+
+----------------
+
+# C API
 
