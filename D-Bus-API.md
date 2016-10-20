@@ -5,6 +5,9 @@
 
 ## Path: `/net/voria/concordd/`
 
+### Command: `get_info`
+Returns a dictionary describing various details about the alarm system.
+
 ### Command: `get_partitions`
 Returns a list of partition paths.
 
@@ -17,63 +20,53 @@ Used to send a raw frame to the alarm system panel(checksum excluded).
 ### Signal: `recv_raw_frame`
 Emitted when a frame is received from the alarm system panel(checksum excluded).
 
-### Signal: `zone_changed`
-### Signal: `light_changed`
-### Signal: `schedule_changed`
-### Signal: `event_changed`
-### Signal: `alarm`
+### Signal: `changed`
+Emits a dictionary describing the changed keys from `get_info`
 
 ## Path: `/net/voria/concordd/partition/[partition-number]/`
 
-### Command: `get_zones`
+### Command: `get_info`
+Returns a dictionary describing the current status of the partition.
 
+### Command: `get_zones`
 Returns a list of zone object paths for this partition.
 
 ### Command: `get_lights`
-
 Returns a list of light object paths.
 
-### Command: `get_keypad_text`
-
-Returns the current keypad text.
-
-### Command: `press_keypad_buttons`
-
+### Command: `press_buttons`
 Executes keypresses
 
-### Command: `get_arm_level`
-
-Returns the current arm level
-
 ### Command: `set_arm_level`
-
 Immediately changes the current arm level.
-
-### Command: `get_chime`
-
-### Command: `set_chime`
 
 ### Command: `get_alarm_history`
 Returns a list of recent alarms. Return value is a list of structures that contains the alarm partition, source of the alarm, the type of the alarm, any event-specific data associated with the alarm, and the date/time of the alarm.
 
-### Signal: `changed-arm-level`
-
-### Signal: `changed-chime`
+### Signal: `changed`
+Emits a dictionary describing the changed keys from `get_info`
 
 ## Path: `/net/voria/concordd/partition/[partition-number]/light/[light-number]/`
 
-### Command: `get_value`
+### Command: `get_info`
+Returns a dictionary describing the current status of the light.
+
 ### Command: `set_value`
+Sets the new value of the light to either on or off.
+
 ### Command: `toggle_value`
-### Command: `get_sensor_zone`
+Toggles the light.
+
 ### Signal: `changed`
+Emits a dictionary describing the changed keys from `get_info`
 
 ## Path: `/net/voria/concordd/zone/[zone-number]/`
 
-### Command: `get_name`
-### Command: `get_flags`
-### Command: `get_bypass`
-### Command: `get_partition`
-### Command: `get_group`
-### Command: `set_bypass`
+### Command: `get_info`
+Returns a dictionary describing the current status of the zone.
+
+### Command: `set_bypassed`
+Bypass this zone.
+
 ### Signal: `changed`
+Emits a dictionary describing the changed keys from `get_info`
