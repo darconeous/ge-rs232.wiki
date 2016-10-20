@@ -1,7 +1,7 @@
 # D-Bus API
 
 * Daemon ID: `net.voria.concordd`
-* Interface: `net.voria.concordd`
+* Interface: `net.voria.concordd.v1`
 
 ## Path: `/net/voria/concordd/`
 
@@ -22,6 +22,18 @@ Returns a list of partition paths.
 ### Command: `get_zones`
 Returns a list of zone object paths for all partitions.
 
+### Command: `get_bus_devices`
+Returns a list of bus device object paths for all partitions.
+
+### Command: `get_users`
+Returns a list of users object paths for all partitions.
+
+### Command: `get_outputs`
+Returns a list of output object paths.
+
+### Command: `get_version`
+Returns a version string describing the version of `concordd`.
+
 ### Command: `refresh`
 Refreshes the cached state of the system.
 
@@ -33,6 +45,9 @@ Emitted when a frame is received from the alarm system panel(checksum excluded).
 
 ### Signal: `changed`
 Emits a dictionary describing the changed keys from `get_info`
+
+### Signal: `keyfob-button`
+Emitted when a keyfob button is pressed.
 
 ## Path: `/net/voria/concordd/partition/[partition-number]/`
 
@@ -69,6 +84,12 @@ Returns a list of zone object paths for this partition.
 
 ### Command: `get_lights`
 Returns a list of light object paths for this partition.
+
+### Command: `get_schedules`
+Returns a list of schedule object paths.
+
+### Command: `get_scheduled_events`
+Returns a list of scheduled event object paths.
 
 ### Command: `press_buttons`
 Executes keypresses
@@ -133,4 +154,10 @@ Toggles the light.
 
 ### Signal: `changed`
 Emits a dictionary describing the changed keys from `get_info`
+
+## Path: `/net/voria/concordd/partition/[partition-number]/schedule/[schedule-number]/`
+
+## Path: `/net/voria/concordd/partition/[partition-number]/scheduled-event/[scheduled-event-number]/`
+
+## Path: `/net/voria/concordd/output/[output-number]/`
 
