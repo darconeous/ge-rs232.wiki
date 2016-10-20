@@ -46,14 +46,14 @@ Keys:
 * `armLevel`  (unsigned int)
 * `armLevelUser` (unsigned int)
 * `armLevelTimestamp` (unsigned int)
-* `lastException` (struct)
-    * sourceType
-    * sourceNumber
-    * generalType
-    * specificType
-    * extraData
-    * timestamp
-    * description
+* `lastException` (dictionary)
+    * `sourceType`
+    * `sourceNumber`
+    * `generalType`
+    * `specificType`
+    * `extraData`
+    * `timestamp`
+    * `description`
 * `touchpadText` (string)
 * `sirenRepeat` (unsigned int)
 * `sirenCadence` (uint32)
@@ -133,8 +133,4 @@ Toggles the light.
 
 ### Signal: `changed`
 Emits a dictionary describing the changed keys from `get_info`
-
-----------------
-
-# C API
 
