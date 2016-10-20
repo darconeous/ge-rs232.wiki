@@ -4,15 +4,16 @@
         *   `name`
         *   `desc`
         *   `type`
-        *   `output`
-        *   `sensor`
+        *   `value`
+        *   `sensor-zone`
     *   `z/[zone-number]/` (Zones)
         *   `name`
         *   `desc`
         *   `type`
-        *   `input`
+        *   `tripped`
         *   `fault`
         *   `trouble`
+        *   `alarm`
         *   `bypass`
         *   `is-wireless`
         *   `is-enabled`
