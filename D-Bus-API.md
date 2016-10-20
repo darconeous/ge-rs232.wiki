@@ -10,11 +10,11 @@ Returns a dictionary describing various details about the alarm system.
 
 Keys:
 
-* `Class` (string, always "panel")
-* `PanelType` (unsigned int)
-* `HardwareRevision` (unsigned int)
-* `SoftwareRevision` (unsigned int)
-* `SerialNumber` (unsigned int)
+* `className` (string, always "panel")
+* `panelType` (unsigned int)
+* `hardwareRevision` (unsigned int)
+* `softwareRevision` (unsigned int)
+* `serialNumber` (unsigned int)
 
 ### Command: `get_partitions`
 Returns a list of partition paths.
@@ -41,19 +41,28 @@ Returns a dictionary describing the current status of the partition.
 
 Keys:
 
-* `Class` (string, always "partition")
-* `PartitionId` (unsigned int)
-* `ArmLevel`  (unsigned int)
-* `ArmLevelUser` (unsigned int)
-* `ArmLevelTimestamp` (unsigned int)
-* `LastException` (struct: SourceType, SourceNumber, GeneralType, SpecificType, ExtraData, Timestamp)
-* `TouchpadText` (string)
-* `Chime` (bool)
-* `EnergySaver` (bool)
-* `NoDelay` (bool)
-* `LatchKey` (bool)
-* `SilentArm` (bool)
-* `QuickArm` (bool)
+* `className` (string, always "partition")
+* `partitionId` (unsigned int)
+* `armLevel`  (unsigned int)
+* `armLevelUser` (unsigned int)
+* `armLevelTimestamp` (unsigned int)
+* `lastException` (struct)
+    * sourceType
+    * sourceNumber
+    * generalType
+    * specificType
+    * extraData
+    * timestamp
+    * description
+* `touchpadText` (string)
+* `sirenRepeat` (unsigned int)
+* `sirenCadence` (uint32)
+* `chime` (bool)
+* `energySaver` (bool)
+* `noDelay` (bool)
+* `latchKey` (bool)
+* `silentArm` (bool)
+* `quickArm` (bool)
 
 ### Command: `get_zones`
 Returns a list of zone object paths for this partition.
@@ -73,6 +82,9 @@ Returns a list of recent exceptions/alarms. Return value is a list of structures
 ### Signal: `changed`
 Emits a dictionary describing the changed keys from `get_info`
 
+### Signal: `siren_sync`
+Command to start playing the siren cadence. If already playing, it is an indication that the cadence should be synchronized to the first bit.
+
 ## Path: `/net/voria/concordd/zone/[zone-number]/`
 
 ### Command: `get_info`
@@ -80,20 +92,20 @@ Returns a dictionary describing the current status of the zone.
 
 Keys:
 
-* `Class` (string, always "zone")
-* `ZoneId` (unsigned int)
-* `PartitionId` (unsigned int)
-* `Name` (string)
-* `Group` (unsigned int)
-* `Type` (enum: Hardwired, RF, RF-Touchpad)
-* `Tripped` (bool)
-* `Bypassed` (bool)
-* `Trouble` (bool)
-* `Alarm` (bool)
-* `Fault` (bool)
+* `className` (string, always "zone")
+* `zoneId` (unsigned int)
+* `partitionId` (unsigned int)
+* `name` (string)
+* `group` (unsigned int)
+* `type` (enum: Hardwired, RF, RF-Touchpad)
+* `isTripped` (bool)
+* `isBypassed` (bool)
+* `isTrouble` (bool)
+* `isAlarm` (bool)
+* `isFault` (bool)
 
 ### Command: `set_bypassed`
-Bypass this zone.
+Bypass or unbypass this zone.
 
 ### Signal: `changed`
 Emits a dictionary describing the changed keys from `get_info`
@@ -105,12 +117,13 @@ Returns a dictionary describing the current status of the light.
 
 Keys:
 
-* `Class` (string, always "light")
-* `LightId` (unsigned int)
-* `PartitionId` (unsigned int)
-* `Value` (bool)
-* `LastChangedBy` (string)
-* `ZoneId` (unsigned int)
+* `className` (string, always "light")
+* `lightId` (unsigned int)
+* `partitionId` (unsigned int)
+* `zoneId` (unsigned int)
+* `value` (bool)
+* `lastChangedBy` (string)
+* `lastChangedAt` (unsigned int)
 
 ### Command: `set_value`
 Sets the new value of the light to either on or off.
