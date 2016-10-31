@@ -155,9 +155,31 @@ Toggles the light.
 ### Signal: `changed`
 Emits a dictionary describing the changed keys from `get_info`
 
+## Path: `/net/voria/concordd/output/[output-number]/`
+
+### Command: `get_info`
+Returns a dictionary describing the current status of the output.
+
+Keys:
+
+* `className` (string, always "output")
+* `outputId` (unsigned int)
+* `name` (string)
+* `value` (bool)
+* `lastChangedAt` (unsigned int)
+
+### Command: `set_value`
+Sets the new value of the output to either on or off.
+
+### Command: `toggle_value`
+Toggles the output.
+
+### Signal: `changed`
+Emits a dictionary describing the changed keys from `get_info`
+
+
+
 ## Path: `/net/voria/concordd/partition/[partition-number]/schedule/[schedule-number]/`
 
 ## Path: `/net/voria/concordd/partition/[partition-number]/scheduled-event/[scheduled-event-number]/`
-
-## Path: `/net/voria/concordd/output/[output-number]/`
 
